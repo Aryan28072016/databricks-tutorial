@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Databricks — 10 Concepts Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F1117;
+  --surface:#181C27;
+  --surface2:#1E2335;
+  --border:#2A3050;
+  --text:#E8ECF4;
+  --muted:#7A85A3;
+  --accent:#4F8EF7;
+  --accent2:#63C9A8;
+  --font:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem}
+
+/* stars bg */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 20% 20%, rgba(79,142,247,0.08) 0%, transparent 60%),
+             radial-gradient(ellipse at 80% 80%, rgba(99,201,168,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.wrapper{width:100%;max-width:720px;position:relative;z-index:1}
+
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:2rem;justify-content:center}
+.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,#4F8EF7,#63C9A8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:0.04em;color:var(--muted)}
+.brand-name span{color:var(--text)}
+
+/* progress */
+.progress-track{height:2px;background:var(--border);border-radius:2px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4F8EF7,#63C9A8);border-radius:2px;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+
+/* nav row */
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.slide-counter{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.06em;font-family:var(--mono)}
+.nav-btns{display:flex;gap:8px}
+.nav-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:7px 16px;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  color:var(--text);
+  font-family:var(--font);
+  transition:all 0.15s;
+}
+.nav-btn:hover:not(:disabled){background:var(--surface2);border-color:var(--accent)}
+.nav-btn:disabled{opacity:0.3;cursor:not-allowed}
+
+/* slide card */
+.slide{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2rem;
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  gap:1.25rem;
+  animation:fadeUp 0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.slide::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#4F8EF7,#63C9A8);
+  border-radius:16px 16px 0 0;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* slide header */
+.slide-header{display:flex;align-items:flex-start;gap:1rem}
+.slide-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  border:1px solid var(--border);
+}
+.concept-label{font-size:11px;font-weight:500;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-bottom:5px;font-family:var(--mono)}
+.slide-title{font-size:22px;font-weight:600;color:var(--text);line-height:1.25}
+
+/* sections */
+.section{background:var(--surface2);border-radius:10px;padding:1rem 1.25rem;border:1px solid var(--border)}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;margin-bottom:0.6rem;font-family:var(--mono)}
+.section-body{font-size:14px;color:#B8C0D6;line-height:1.7}
+
+/* scenario */
+.scenario-box{
+  border-left:3px solid var(--accent);
+  background:rgba(79,142,247,0.06);
+  border-radius:0 10px 10px 0;
+  padding:1rem 1.25rem;
+  border-top:1px solid rgba(79,142,247,0.15);
+  border-right:1px solid rgba(79,142,247,0.15);
+  border-bottom:1px solid rgba(79,142,247,0.15);
+}
+.scenario-label{font-size:11px;font-weight:500;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;margin-bottom:0.5rem;font-family:var(--mono)}
+.scenario-body{font-size:14px;color:#B8C0D6;line-height:1.7}
+
+/* tags */
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.25rem}
+.tag{
+  font-size:11px;font-weight:500;padding:4px 10px;
+  border-radius:20px;
+  background:rgba(79,142,247,0.1);
+  border:1px solid rgba(79,142,247,0.25);
+  color:var(--accent);
+  font-family:var(--mono);
+}
+
+/* dot nav */
+.dot-nav{display:flex;gap:6px;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--border);cursor:pointer;
+  transition:all 0.2s;border:none;padding:0;
+}
+.dot.active{background:var(--accent);width:22px;border-radius:4px}
+.dot:hover:not(.active){background:var(--muted)}
+
+/* footer */
+.footer{text-align:center;margin-top:1.75rem;font-size:12px;color:var(--muted)}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:480px){
+  .slide{padding:1.25rem}
+  .slide-title{font-size:18px}
+  .section-body,.scenario-body{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="brand">
+    <div class="brand-icon">🧱</div>
+    <div class="brand-name"><span>Databricks</span> — 10 Core Concepts</div>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="prog" style="width:10%"></div></div>
+
+  <div class="nav-row">
+    <span class="slide-counter" id="counter">01 / 10</span>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>← Prev</button>
+      <button class="nav-btn" id="nextBtn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+
+  <div id="slideArea"></div>
+
+  <div class="tags-row" id="tags" style="margin-top:0.875rem"></div>
+
+  <div class="dot-nav" id="dotNav"></div>
+
+  <div class="footer">Use ← → arrow keys to navigate &nbsp;·&nbsp; Made with ❤️ using Databricks</div>
+</div>
+
+<script>
+const slides = [
+  {
+    icon:"🏗️", bg:"rgba(79,142,247,0.12)", label:"Concept 01",
+    title:"What is Databricks?",
+    what:"Databricks is a unified data analytics platform built on Apache Spark. It brings together data engineering, data science, machine learning, and analytics in one collaborative workspace — running on your cloud of choice (AWS, Azure, GCP).",
+    scenario:"A retail company like Walmart needs to process millions of daily sales transactions, train demand-forecasting models, and serve dashboards to store managers — all from one place. Instead of juggling 5 separate tools, they use Databricks as a single unified lakehouse platform.",
+    tags:["Unified Platform","Cloud Native","Apache Spark","Lakehouse"]
+  },
+  {
+    icon:"🏞️", bg:"rgba(99,201,168,0.12)", label:"Concept 02",
+    title:"The Lakehouse Architecture",
+    what:"A Lakehouse combines the best of data lakes (cheap, scalable storage of raw files) and data warehouses (structured, query-optimized tables). Delta Lake is the open-source format that makes this possible — adding ACID transactions, versioning, and schema enforcement on top of plain Parquet files.",
+    scenario:"A streaming startup stores raw user clickstream JSON in S3 (cheap). They apply Delta Lake on top so analysts can query structured tables with SQL just like a warehouse — while data engineers still append raw events. No expensive data copy needed between layers.",
+    tags:["Delta Lake","ACID Transactions","Data Lake","Data Warehouse","Parquet"]
+  },
+  {
+    icon:"⚡", bg:"rgba(247,180,79,0.12)", label:"Concept 03",
+    title:"Clusters & Compute",
+    what:"A Databricks cluster is a set of cloud VMs that run your code. All-Purpose Clusters are interactive and long-running. Job Clusters spin up for a single run then terminate — cost-efficient. Auto-scaling adds or removes workers based on workload automatically.",
+    scenario:"A bank's fraud-detection pipeline runs every 15 minutes. It spins up a Job Cluster with 10 workers, scores 2M transactions in 4 minutes, then terminates — paying only for those 4 minutes. An analyst uses a shared All-Purpose Cluster for interactive notebooks.",
+    tags:["Auto-scaling","Job Clusters","All-Purpose Clusters","Cost Optimization"]
+  },
+  {
+    icon:"📓", bg:"rgba(200,100,200,0.10)", label:"Concept 04",
+    title:"Notebooks & Collaborative Dev",
+    what:"Databricks Notebooks support Python, SQL, Scala, and R in the same file using magic commands (%python, %sql). They are collaborative in real-time like Google Docs, version-controlled via Git, and can be scheduled as jobs.",
+    scenario:"At a pharma company, a data scientist writes Python to load clinical trial data, a data engineer writes %sql to aggregate results, and a statistician adds an R cell for analysis — all in the same notebook, viewing each other's outputs live. They attach it to Git and schedule it weekly.",
+    tags:["Multi-language","Real-time Collaboration","Git Integration","Widgets"]
+  },
+  {
+    icon:"🔄", bg:"rgba(99,201,168,0.12)", label:"Concept 05",
+    title:"Delta Live Tables (DLT)",
+    what:"Delta Live Tables lets you define your data pipeline as a series of SQL or Python table declarations. Databricks automatically resolves dependencies, handles retries, monitors data quality with expectations, and manages incremental processing. You describe WHAT, not HOW.",
+    scenario:"A logistics company processes GPS events from 50,000 trucks. With DLT, an engineer declares bronze (raw), silver (cleaned, with lat/lon validation), and gold (aggregated routes) tables. Databricks figures out execution order and re-runs only what changed.",
+    tags:["Bronze/Silver/Gold","Declarative","Data Quality","Medallion Architecture"]
+  },
+  {
+    icon:"🤖", bg:"rgba(140,100,247,0.12)", label:"Concept 06",
+    title:"MLflow — Experiment Tracking",
+    what:"MLflow is built into Databricks and solves the ML reproducibility problem. It tracks parameters, metrics, and artifacts for every training run. The Model Registry provides versioning (Staging → Production → Archived) and manages the full lifecycle of deployed models.",
+    scenario:"A music app trains 50 recommendation model variants. MLflow auto-logs every run. The team compares accuracy charts, picks the winner, moves it to 'Production' in the registry, and their serving API auto-picks up the new version — zero manual file copying.",
+    tags:["Experiment Tracking","Model Registry","Auto-logging","Reproducibility"]
+  },
+  {
+    icon:"🔒", bg:"rgba(247,130,79,0.10)", label:"Concept 07",
+    title:"Unity Catalog — Data Governance",
+    what:"Unity Catalog is Databricks' unified governance layer for all data assets: tables, views, files, ML models, notebooks, and dashboards. It provides fine-grained access control (row/column level), data lineage tracking, and centralized auditing across all workspaces.",
+    scenario:"A healthcare company must comply with HIPAA. Unity Catalog lets them mask the SSN column for analysts. When regulators ask who touched a patient record, Unity Catalog's lineage graph shows every read, write, and transform across all 5 regional workspaces.",
+    tags:["Access Control","Data Lineage","Column Masking","HIPAA","Auditing"]
+  },
+  {
+    icon:"🌊", bg:"rgba(79,180,247,0.12)", label:"Concept 08",
+    title:"Structured Streaming",
+    what:"Structured Streaming treats a real-time data stream (Kafka, Kinesis, Event Hubs) exactly like a table that keeps growing. You write the same batch SQL/DataFrame code and it runs continuously with exactly-once guarantees. Checkpointing handles failures automatically.",
+    scenario:"A ride-sharing app processes driver GPS pings from Kafka every second to calculate surge pricing zones in near real-time. The same SQL aggregation tested on a static CSV runs live on the stream. A Kafka failure is auto-recovered via checkpointing.",
+    tags:["Kafka","Real-time","Exactly-once","Checkpointing","Micro-batch"]
+  },
+  {
+    icon:"🔍", bg:"rgba(247,200,79,0.10)", label:"Concept 09",
+    title:"SQL Warehouses & BI Integration",
+    what:"SQL Warehouses are serverless-style compute optimized for SQL analytics. They auto-scale, auto-pause when idle, and integrate with Tableau, Power BI, and Looker via JDBC/ODBC. The Photon engine accelerates queries up to 12x vs standard Spark SQL.",
+    scenario:"A CFO wants a live P&L dashboard in Tableau pulling from Delta tables updated hourly. The BI team connects Tableau to a Databricks SQL Warehouse. The warehouse auto-pauses overnight saving 60% cost and scales up to 10 clusters during morning report runs.",
+    tags:["Serverless SQL","Photon Engine","Tableau","Power BI","JDBC/ODBC"]
+  },
+  {
+    icon:"🚀", bg:"rgba(140,100,247,0.12)", label:"Concept 10",
+    title:"Workflows & Job Orchestration",
+    what:"Databricks Workflows is the built-in orchestrator for multi-task pipelines. You chain notebooks, Python scripts, DLT pipelines, SQL queries, and dbt models into a DAG with dependencies. It handles retries, alerts, SLAs, and conditional branching natively.",
+    scenario:"An e-commerce company runs a nightly pipeline: ingest orders → run DLT pipeline → train replenishment model → update inventory SQL → email buyers report. Steps 1–2 run in parallel, then 3–4 in parallel, then 5. A failure in step 3 retries twice and pages the on-call engineer.",
+    tags:["DAG Orchestration","Retries","SLA Alerts","dbt","Multi-task"]
+  }
+];
+
+let cur = 0;
+
+function buildDots(){
+  const nav = document.getElementById('dotNav');
+  nav.innerHTML = slides.map((_,i)=>`<button class="dot${i===0?' active':''}" onclick="jumpTo(${i})" aria-label="Slide ${i+1}"></button>`).join('');
+}
+
+function render(){
+  const s = slides[cur];
+  document.getElementById('prog').style.width = ((cur+1)/slides.length*100)+'%';
+  document.getElementById('counter').textContent = String(cur+1).padStart(2,'0')+' / '+slides.length;
+  document.getElementById('prevBtn').disabled = cur===0;
+  document.getElementById('nextBtn').disabled = cur===slides.length-1;
+  document.getElementById('tags').innerHTML = s.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+  document.getElementById('slideArea').innerHTML = `
+    <div class="slide">
+      <div class="slide-header" style="display:flex;align-items:flex-start;gap:1rem">
+        <div class="slide-icon" style="background:${s.bg}">${s.icon}</div>
+        <div>
+          <div class="concept-label">${s.label} of 10</div>
+          <div class="slide-title">${s.title}</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">What it is</div>
+        <div class="section-body">${s.what}</div>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-label">🌍 Real-world scenario</div>
+        <div class="scenario-body">${s.scenario}</div>
+      </div>
+    </div>`;
+}
+
+function go(dir){cur+=dir;render();}
+function jumpTo(i){cur=i;render();}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&cur<slides.length-1)go(1);
+  if(e.key==='ArrowLeft'&&cur>0)go(-1);
+});
+
+buildDots();
+render();
+</script>
+</body>
+</html>
